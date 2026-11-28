@@ -2,11 +2,11 @@
 # Copyright (c) FerienBSD aka Marcel Sauder
 # SPDX-License-Identifier: BSD-2-Clause
 #
-# matrix-idle: startet matrix(1) auf der FreeBSD-Konsole (vt) nach Leerlauf.
-# Idee: Der Leerlauf wird aus der Zugriffszeit der Geraete /dev/ttyv0 bis
-# /dev/ttyv7 bestimmt (wie w(1)). Der Saver laeuft auf einer freien vt
-# (Standard: vt 12 = ttyvb). Nach einer Taste wird auf die vt
-# zurueckgeschaltet, auf der zuletzt getippt wurde.
+# matrix-idle: starts matrix(1) on the FreeBSD console (vt) after idle time.
+# Idea: idle time is taken from the access time of the devices /dev/ttyv0 to
+# /dev/ttyv7 (like w(1)). The saver runs on a free vt
+# (default: vt 12 = ttyvb). After a key press it switches back to the vt
+# where the last typing happened.
 
 TIMEOUT=${MATRIX_IDLE_TIMEOUT:-300}
 MODE=${MATRIX_IDLE_MODE:---v}
@@ -18,7 +18,7 @@ last_exit=0
 while :; do
 	sleep "$POLL"
 
-	# Laeuft X11, nichts tun (wuerde die Anzeige stoeren).
+	# If X11 is running, do nothing (it would disturb the display).
 	if pgrep -x Xorg >/dev/null 2>&1; then
 		continue
 	fi
@@ -38,10 +38,10 @@ while :; do
 	[ $((now - newest)) -lt "$TIMEOUT" ] && continue
 
 	back=$((newest_n + 1))
-	# Geraetename der Saver-vt: ab dem 11. Terminal hexadezimal (ttyva, ttyvb)
+	# Device name of the saver vt: hexadecimal from the 11th terminal (ttyva, ttyvb)
 	tty="/dev/ttyv$(printf '%x' $((SAVER_VT - 1)))"
 
-	# vidcontrol braucht ein Konsolengeraet als Eingabe
+	# vidcontrol needs a console device as input
 	vidcontrol -s "$SAVER_VT" <"$tty" || continue
 	TERM=xterm "$MATRIX" $MODE <"$tty" >"$tty" 2>&1
 	vidcontrol -s "$back" <"$tty"

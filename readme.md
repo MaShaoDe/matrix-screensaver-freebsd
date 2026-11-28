@@ -2,25 +2,25 @@
 <!-- Copyright FerienBSD aka Marcel Sauder -->
 # matrix-screensaver-freebsd
 
-![Matrix-Screensaver auf FreeBSD](docs/screensaver-matrix-freebsd.png)
+![Matrix screensaver on FreeBSD](docs/screensaver-matrix-freebsd.png)
 
-Matrix-Screensaver für die FreeBSD-Konsole (ncurses).
+Matrix-style screensaver for the FreeBSD console (ncurses).
 
 ```
-matrix --v    # vertikaler Wasserfall (Standard)
-matrix --h    # horizontaler Wasserfall
+matrix --v    # vertical waterfall (default)
+matrix --h    # horizontal waterfall
 ```
 
-Jede Taste beendet.
+Any key quits.
 
-## Installieren
+## Install
 
 ```
 make
-make install        # als root, PREFIX=/usr/local
+make install        # as root, PREFIX=/usr/local
 ```
 
-## Start nach Leerlauf (vt-Konsole)
+## Start after idle time (vt console)
 
 In `/etc/rc.conf`:
 
@@ -31,14 +31,15 @@ matrix_idle_mode="--v"
 matrix_idle_vt="12"
 ```
 
-Dann `service matrix_idle start`. Der Saver läuft auf einer freien vt und
-schaltet nach einer Taste zurück. Mit laufendem Xorg tut er nichts.
+Then `service matrix_idle start`. The saver runs on a free vt and switches
+back after a key press. It does nothing while Xorg is running.
 
 ## Port
 
-Port-Vorlage in `port/`. `distinfo` fehlt bewusst, erst nach dem Release
-mit `make makesum` erzeugen.
+Port template in `port/`. `distinfo` is missing on purpose, create it after
+the release with `make makesum`.
 
-## Lizenz
+## License
 
-Code BSD-2-Clause, Doku CC-BY-4.0. Copyright FerienBSD aka Marcel Sauder.
+Code BSD-2-Clause, documentation CC-BY-4.0.
+Copyright FerienBSD aka Marcel Sauder.

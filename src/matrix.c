@@ -1,13 +1,13 @@
 /*
- * matrix.c - Matrix Screensaver fuer FreeBSD (ncurses)
+ * matrix.c - Matrix screensaver for the FreeBSD console (ncurses)
  * Copyright (c) FerienBSD aka Marcel Sauder
  * SPDX-License-Identifier: BSD-2-Clause
  *
- * Bauen:  cc -O2 -o matrix matrix.c -lncurses
+ * Build:  cc -O2 -o matrix matrix.c -lncurses
  * Start:  matrix [--v | --h]
- *   --v   vertikaler Wasserfall (Standard)
- *   --h   horizontaler Wasserfall (von links nach rechts)
- * Beliebige Taste beendet.
+ *   --v   vertical waterfall (default)
+ *   --h   horizontal waterfall (left to right)
+ * Any key quits.
  */
 #include <curses.h>
 #include <stdio.h>
@@ -19,12 +19,12 @@ static const char glyphs[] =
     "0123456789abcdefghijklmnopqrstuvwxyz:.=*+-<>|/\\\"_^~#$%&";
 
 static int rows, cols, lanes, len;
-static int horiz;		/* 0 = vertikal, 1 = horizontal */
+static int horiz;		/* 0 = vertical, 1 = horizontal */
 static char *ch;
 static unsigned char *br;
 static int *head, *spd, *cnt, *fade;
 
-/* Bahn l, Position p entlang der Bahn */
+/* lane l, position p along the lane */
 #define CELL(l, p) (horiz ? (l) * cols + (p) : (p) * cols + (l))
 
 static void
@@ -57,13 +57,13 @@ static void
 step(void)
 {
 	for (int l = 0; l < lanes; l++) {
-		/* Spur ausblenden */
+		/* fade out the trail */
 		for (int p = 0; p < len; p++) {
 			unsigned char *b = &br[CELL(l, p)];
 			if (*b > 0)
 				*b = (*b > fade[l]) ? *b - fade[l] : 0;
 		}
-		/* Neuer Tropfen */
+		/* start a new drop */
 		if (head[l] < 0) {
 			if (arc4random_uniform(horiz ? 15 : 40) == 0) {
 				head[l] = 0;
@@ -80,7 +80,7 @@ step(void)
 			if (++head[l] >= len)
 				head[l] = -1;
 		}
-		/* Ein paar Zeichen in der Spur flackern lassen */
+		/* let a few trail characters flicker */
 		if (arc4random_uniform(8) == 0) {
 			int p = arc4random_uniform(len);
 			if (br[CELL(l, p)] > 0)
@@ -95,7 +95,7 @@ draw(void)
 	for (int y = 0; y < rows; y++) {
 		for (int x = 0; x < cols; x++) {
 			if (y == rows - 1 && x == cols - 1)
-				continue;	/* curses-Eckenproblem */
+				continue;	/* curses corner problem */
 			int l = horiz ? y : x;
 			int p = horiz ? x : y;
 			unsigned char b = br[CELL(l, p)];
@@ -124,7 +124,7 @@ main(int argc, char **argv)
 		else if (strcmp(argv[i], "--v") == 0)
 			horiz = 0;
 		else {
-			fprintf(stderr, "Aufruf: %s [--v | --h]\n", argv[0]);
+			fprintf(stderr, "usage: %s [--v | --h]\n", argv[0]);
 			return 1;
 		}
 	}
