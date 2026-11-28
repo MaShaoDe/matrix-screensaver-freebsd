@@ -1,6 +1,6 @@
 #!/bin/sh
 # Copyright (c) FerienBSD aka Marcel Sauder
-# SPDX-License-Identifier: GPL-3.0-only
+# SPDX-License-Identifier: BSD-2-Clause
 #
 # matrix-idle: startet matrix(1) auf der FreeBSD-Konsole (vt) nach Leerlauf.
 # Idee: Der Leerlauf wird aus der Zugriffszeit der Geraete /dev/ttyv0 bis

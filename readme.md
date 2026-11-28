@@ -41,4 +41,4 @@ mit `make makesum` erzeugen.
 
 ## Lizenz
 
-Code GPL-3.0-only, Doku CC-BY-4.0. Copyright FerienBSD aka Marcel Sauder.
+Code BSD-2-Clause, Doku CC-BY-4.0. Copyright FerienBSD aka Marcel Sauder.
