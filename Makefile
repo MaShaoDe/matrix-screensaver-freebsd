@@ -1,11 +1,11 @@
 # Copyright (c) FerienBSD aka Marcel Sauder
-# SPDX-License-Identifier: GPL-3.0-only
+# SPDX-License-Identifier: BSD-2-Clause
 
 PREFIX?=	/usr/local
 DESTDIR?=
 CC?=		cc
 CFLAGS?=	-O2
-VERSION=	1.0.2
+VERSION=	1.0.3
 
 all: matrix
 

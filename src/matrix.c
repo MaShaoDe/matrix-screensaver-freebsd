@@ -1,7 +1,7 @@
 /*
  * matrix.c - Matrix Screensaver fuer FreeBSD (ncurses)
  * Copyright (c) FerienBSD aka Marcel Sauder
- * SPDX-License-Identifier: GPL-3.0-only
+ * SPDX-License-Identifier: BSD-2-Clause
  *
  * Bauen:  cc -O2 -o matrix matrix.c -lncurses
  * Start:  matrix [--v | --h]

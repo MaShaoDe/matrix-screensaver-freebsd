@@ -3,13 +3,13 @@
 
 PORTNAME=	matrix-saver
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.0.2
+DISTVERSION=	1.0.3
 CATEGORIES=	misc
 
 MAINTAINER=	208708629+MaShaoDe@users.noreply.github.com
 COMMENT=	Matrix-style screensaver for the FreeBSD console
 
-LICENSE=	GPLv3
+LICENSE=	BSD2CLAUSE
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 USE_GITHUB=	yes
