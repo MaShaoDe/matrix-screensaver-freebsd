@@ -1,6 +1,10 @@
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 # Changelog
 
+## 1.0.2
+
+- Doku: Titelbild in docs/ und in readme.md.
+
 ## 1.0.1
 
 - matrix-idle: Gerätename der Saver-vt hexadezimal (ttyvb statt ttyv11).

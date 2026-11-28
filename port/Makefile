@@ -3,7 +3,7 @@
 
 PORTNAME=	matrix-saver
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.0.1
+DISTVERSION=	1.0.2
 CATEGORIES=	misc
 
 MAINTAINER=	208708629+MaShaoDe@users.noreply.github.com
