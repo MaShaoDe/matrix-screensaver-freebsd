@@ -27,6 +27,22 @@ This is the default.
 .It Fl \-h
 Horizontal waterfall, flowing from left to right.
 .El
+.Sh IDLE START IN AN SSH SESSION
+Inside
+.Xr tmux 1
+the
+.Ic lock-after-time
+and
+.Ic lock-command
+options start
+.Nm
+after a period of inactivity:
+.Bd -literal -offset indent
+set -g lock-after-time 300
+set -g lock-command "/usr/local/bin/matrix --v"
+.Ed
+.Pp
+Any key quits and returns to the session.
 .Sh IDLE START ON THE CONSOLE
 The
 .Nm matrix-idle
@@ -58,6 +74,7 @@ The idle watcher.
 The rc.d script.
 .El
 .Sh SEE ALSO
+.Xr tmux 1 ,
 .Xr vidcontrol 1 ,
 .Xr ncurses 3 ,
 .Xr vt 4 ,

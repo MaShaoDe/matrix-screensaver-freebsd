@@ -20,7 +20,20 @@ make
 make install        # as root, PREFIX=/usr/local
 ```
 
-## Start after idle time (vt console)
+## Start after idle time in an SSH session (tmux)
+
+Run your SSH session inside `tmux` (`pkg install tmux`). Add to
+`~/.tmux.conf` on the server (example in `contrib/tmux.conf`):
+
+```
+set -g lock-after-time 300
+set -g lock-command "/usr/local/bin/matrix --v"
+```
+
+After 5 minutes without input tmux starts `matrix`, any key returns to the
+session. Quick test: `tmux lock-session` inside tmux.
+
+## Start after idle time (vt console, monitor at the server)
 
 In `/etc/rc.conf`:
 

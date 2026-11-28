@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 # Changelog
 
+## 1.1.0
+
+- Idle start in SSH sessions via tmux (`lock-after-time`, `lock-command`), example in contrib/tmux.conf.
+- readme.md and man page describe the tmux setup.
+
 ## 1.0.4
 
 - Docs and code comments translated to English.
