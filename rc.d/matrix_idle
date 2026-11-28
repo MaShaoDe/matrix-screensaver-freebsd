@@ -8,9 +8,9 @@
 
 # rc.conf:
 #   matrix_idle_enable="YES"
-#   matrix_idle_timeout="300"   # Sekunden bis zum Start
-#   matrix_idle_mode="--v"      # --v vertikal, --h horizontal
-#   matrix_idle_vt="12"         # freie vt fuer den Saver (1 bis 16)
+#   matrix_idle_timeout="300"   # seconds until start
+#   matrix_idle_mode="--v"      # --v vertical, --h horizontal
+#   matrix_idle_vt="12"         # free vt for the saver
 
 . /etc/rc.subr
 

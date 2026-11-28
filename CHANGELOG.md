@@ -1,22 +1,26 @@
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 # Changelog
 
+## 1.0.4
+
+- Docs and code comments translated to English.
+
 ## 1.0.3
 
-- Lizenz von GPL-3.0-only auf BSD-2-Clause gewechselt (Doku bleibt CC-BY-4.0).
+- License changed from GPL-3.0-only to BSD-2-Clause (docs stay CC-BY-4.0).
 
 ## 1.0.2
 
-- Doku: Titelbild in docs/ und in readme.md.
+- Docs: title image in docs/ and in readme.md.
 
 ## 1.0.1
 
-- matrix-idle: Gerätename der Saver-vt hexadezimal (ttyvb statt ttyv11).
-- matrix-idle: vidcontrol bekommt das Konsolengerät als Eingabe.
-- Standard-vt von 15 auf 12 geändert (viele Systeme haben nur 12 vt).
+- matrix-idle: saver vt device name in hexadecimal (ttyvb instead of ttyv11).
+- matrix-idle: vidcontrol gets the console device as input.
+- Default vt changed from 15 to 12 (many systems only have 12 vts).
 
 ## 1.0.0
 
-- matrix: Matrix-Screensaver mit `--v` und `--h`, alles grün.
-- matrix-idle und rc.d-Skript für den Start nach Leerlauf auf der vt-Konsole.
-- Man-Seite, Makefile und Port-Vorlage.
+- matrix: Matrix screensaver with `--v` and `--h`, all green.
+- matrix-idle and rc.d script for starting after idle time on the vt console.
+- Man page, Makefile and port template.
