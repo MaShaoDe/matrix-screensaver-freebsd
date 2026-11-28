@@ -1,0 +1,66 @@
+.\" Copyright (c) FerienBSD aka Marcel Sauder
+.\" SPDX-License-Identifier: CC-BY-4.0
+.\"
+.Dd November 28, 2026
+.Dt MATRIX 1
+.Os
+.Sh NAME
+.Nm matrix
+.Nd Matrix-style falling characters screensaver for the console
+.Sh SYNOPSIS
+.Nm
+.Op Fl \-v | Fl \-h
+.Sh DESCRIPTION
+The
+.Nm
+utility fills the terminal with falling green characters, similar to the
+film
+.Dq The Matrix .
+Any key quits.
+The display adapts to terminal resizing.
+.Pp
+The options are as follows:
+.Bl -tag -width ".Fl \-v"
+.It Fl \-v
+Vertical waterfall.
+This is the default.
+.It Fl \-h
+Horizontal waterfall, flowing from left to right.
+.El
+.Sh IDLE START ON THE CONSOLE
+The
+.Nm matrix-idle
+daemon starts
+.Nm
+on a free
+.Xr vt 4
+virtual terminal after a period of inactivity and switches back to the
+previous terminal when a key is pressed.
+It does nothing while Xorg is running.
+Enable it in
+.Xr rc.conf 5 :
+.Bd -literal -offset indent
+matrix_idle_enable="YES"
+matrix_idle_timeout="300"
+matrix_idle_mode="--v"
+matrix_idle_vt="12"
+.Ed
+.Pp
+Start it with
+.Dq service matrix_idle start .
+.Sh FILES
+.Bl -tag -width ".Pa /usr/local/sbin/matrix-idle" -compact
+.It Pa /usr/local/bin/matrix
+The screensaver.
+.It Pa /usr/local/sbin/matrix-idle
+The idle watcher.
+.It Pa /usr/local/etc/rc.d/matrix_idle
+The rc.d script.
+.El
+.Sh SEE ALSO
+.Xr vidcontrol 1 ,
+.Xr ncurses 3 ,
+.Xr vt 4 ,
+.Xr rc.conf 5
+.Sh AUTHORS
+.An FerienBSD aka Marcel Sauder
