@@ -5,7 +5,7 @@ PREFIX?=	/usr/local
 DESTDIR?=
 CC?=		cc
 CFLAGS?=	-O2
-VERSION=	1.1.0
+VERSION=	1.1.1
 
 all: matrix
 

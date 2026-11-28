@@ -1,6 +1,10 @@
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 # Changelog
 
+## 1.1.1
+
+- Port: distinfo for release v1.1.0 added.
+
 ## 1.1.0
 
 - Idle start in SSH sessions via tmux (`lock-after-time`, `lock-command`), example in contrib/tmux.conf.

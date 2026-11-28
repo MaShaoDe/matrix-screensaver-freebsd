@@ -49,8 +49,8 @@ back after a key press. It does nothing while Xorg is running.
 
 ## Port
 
-Port template in `port/`. `distinfo` is missing on purpose, create it after
-the release with `make makesum`.
+Port template in `port/`. `port/distinfo` matches the release tarball of `v1.1.0`. After a new
+release update it with `make makesum`.
 
 ## License
 
