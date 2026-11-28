@@ -1,0 +1,4 @@
+bin/matrix
+etc/rc.d/matrix_idle
+sbin/matrix-idle
+share/man/man1/matrix.1.gz

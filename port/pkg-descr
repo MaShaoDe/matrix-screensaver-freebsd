@@ -1,0 +1,3 @@
+matrix is a Matrix-style screensaver for the text console. It supports
+vertical and horizontal waterfalls (--v, --h). The included matrix-idle
+daemon starts it on a free vt(4) terminal after a period of inactivity.

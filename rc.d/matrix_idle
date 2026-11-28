@@ -1,0 +1,35 @@
+#!/bin/sh
+# Copyright (c) FerienBSD aka Marcel Sauder
+# SPDX-License-Identifier: GPL-3.0-only
+
+# PROVIDE: matrix_idle
+# REQUIRE: LOGIN
+# KEYWORD: shutdown
+
+# rc.conf:
+#   matrix_idle_enable="YES"
+#   matrix_idle_timeout="300"   # Sekunden bis zum Start
+#   matrix_idle_mode="--v"      # --v vertikal, --h horizontal
+#   matrix_idle_vt="12"         # freie vt fuer den Saver (1 bis 16)
+
+. /etc/rc.subr
+
+name="matrix_idle"
+rcvar="matrix_idle_enable"
+
+load_rc_config $name
+
+: ${matrix_idle_enable:="NO"}
+: ${matrix_idle_timeout:="300"}
+: ${matrix_idle_mode:="--v"}
+: ${matrix_idle_vt:="12"}
+
+export MATRIX_IDLE_TIMEOUT="${matrix_idle_timeout}"
+export MATRIX_IDLE_MODE="${matrix_idle_mode}"
+export MATRIX_IDLE_VT="${matrix_idle_vt}"
+
+pidfile="/var/run/${name}.pid"
+command="/usr/sbin/daemon"
+command_args="-P ${pidfile} -r -f /usr/local/sbin/matrix-idle"
+
+run_rc_command "$1"
