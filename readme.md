@@ -2,6 +2,8 @@
 <!-- Copyright FerienBSD aka Marcel Sauder -->
 # matrix-screensaver-freebsd
 
+![Matrix-Screensaver auf FreeBSD](docs/screensaver-matrix-freebsd.png)
+
 Matrix-Screensaver für die FreeBSD-Konsole (ncurses).
 
 ```

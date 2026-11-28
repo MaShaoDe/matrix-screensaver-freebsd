@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 # STATUS
 
-Version: 1.0.1 (Vorschlag, Tag und Release macht Marcel)
+Version: 1.0.2 (Vorschlag, Tag und Release macht Marcel)
 
 - matrix (--v, --h): läuft auf dem Odroid (FreeBSD), bestätigt.
 - matrix-idle und rc.d-Skript: offen, auf FreeBSD nicht getestet.
