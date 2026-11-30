@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 # Changelog
 
+## 1.2.0
+
+- macOS: idle start via LaunchAgent (`macos/`), idle time configurable in `~/.config/matrix-idle.conf` (default 60 s).
+- Makefile: targets `macos` and `install-macos`.
+- readme.md describes the macOS setup.
+
 ## 1.1.1
 
 - Port: distinfo for release v1.1.0 added.

@@ -47,6 +47,27 @@ matrix_idle_vt="12"
 Then `service matrix_idle start`. The saver runs on a free vt and switches
 back after a key press. It does nothing while Xorg is running.
 
+## macOS (start after idle time)
+
+`matrix` is plain C with ncurses and builds on macOS (Xcode Command Line
+Tools: `xcode-select --install`). Idle start uses a LaunchAgent that opens a
+full screen Terminal window with `matrix`. Any key quits, the window closes.
+
+```
+git clone https://github.com/MaShaoDe/matrix-screensaver-freebsd
+cd matrix-screensaver-freebsd
+make install-macos
+launchctl load ~/Library/LaunchAgents/ch.ferienbsd.matrix-idle.plist
+```
+
+Idle time is set in `~/.config/matrix-idle.conf` (`IDLE_SECONDS=60`,
+`MODE=--v` or `--h`). Changes apply within a few seconds. The first start asks
+for permission to control Terminal and Finder (System Settings, Privacy and
+Security, Automation). Stop it with
+`launchctl unload ~/Library/LaunchAgents/ch.ferienbsd.matrix-idle.plist`.
+This is not a native `.saver`, so it is independent of the macOS screen saver
+setting.
+
 ## Port
 
 Port template in `port/`. `port/distinfo` matches the release tarball of `v1.1.0`. After a new
