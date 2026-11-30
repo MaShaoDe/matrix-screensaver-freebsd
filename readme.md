@@ -47,26 +47,31 @@ matrix_idle_vt="12"
 Then `service matrix_idle start`. The saver runs on a free vt and switches
 back after a key press. It does nothing while Xorg is running.
 
-## macOS (start after idle time)
+## macOS (tmux, start after idle time)
 
 `matrix` is plain C with ncurses and builds on macOS (Xcode Command Line
-Tools: `xcode-select --install`). Idle start uses a LaunchAgent that opens a
-full screen Terminal window with `matrix`. Any key quits, the window closes.
+Tools: `xcode-select --install`). The saver runs inside the Terminal window
+you work in, via tmux (`brew install tmux`). Any key quits and you are back
+in your shell.
 
 ```
 git clone https://github.com/MaShaoDe/matrix-screensaver-freebsd
 cd matrix-screensaver-freebsd
-make install-macos
-launchctl load ~/Library/LaunchAgents/ch.ferienbsd.matrix-idle.plist
+make install-user                 # installs ~/.local/bin/matrix
+cat contrib/tmux-macos.conf >> ~/.tmux.conf
 ```
 
-Idle time is set in `~/.config/matrix-idle.conf` (`IDLE_SECONDS=60`,
-`MODE=--v` or `--h`). Changes apply within a few seconds. The first start asks
-for permission to control Terminal and Finder (System Settings, Privacy and
-Security, Automation). Stop it with
-`launchctl unload ~/Library/LaunchAgents/ch.ferienbsd.matrix-idle.plist`.
-This is not a native `.saver`, so it is independent of the macOS screen saver
-setting.
+Idle time: `lock-after-time` in `~/.tmux.conf` (seconds, default 60). Apply
+with `tmux source-file ~/.tmux.conf`. Quick test: `tmux lock-session`.
+
+tmux in every new Terminal window: add to `~/.bash_profile` (zsh: `~/.zprofile`)
+
+```
+[ -z "$TMUX" ] && command -v tmux >/dev/null && exec tmux
+```
+
+`exit` then closes tmux and the window together. Not a native `.saver`, so it
+is independent of the macOS screen saver setting.
 
 ## Port
 

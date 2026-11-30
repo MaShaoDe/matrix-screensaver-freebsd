@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 # Changelog
 
+## 1.2.1
+
+- macOS: LaunchAgent removed (it opened extra Terminal windows). Idle start now via tmux, example in contrib/tmux-macos.conf.
+- Makefile: `install-user` (installs to ~/.local/bin), `macos` and `install-macos` removed.
+- readme.md describes the macOS tmux setup.
+
 ## 1.2.0
 
 - macOS: idle start via LaunchAgent (`macos/`), idle time configurable in `~/.config/matrix-idle.conf` (default 60 s).
